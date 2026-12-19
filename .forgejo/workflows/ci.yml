@@ -50,7 +50,8 @@ jobs:
             libayatana-appindicator3-dev \
             librsvg2-dev \
             patchelf \
-            libxdo-dev
+            libxdo-dev \
+            xdg-utils
 
       # Install frontend dependencies
       - name: Install dependencies

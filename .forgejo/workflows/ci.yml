@@ -39,8 +39,8 @@ jobs:
       # Install Linux dependencies required by Tauri
       - name: Install system dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y \
+          apt-get update
+          apt-get install -y \
             build-essential \
             curl \
             wget \

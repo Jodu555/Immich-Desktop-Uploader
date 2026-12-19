@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-and-build:
+    name: Check and build Tauri app
+    runs-on: docker
+
+    steps:
+      # Get the source code
+      - name: Checkout repository
+        uses: https://data.forgejo.org/actions/checkout@v4
+
+      # Install Node.js
+      - name: Setup Node.js
+        uses: https://data.forgejo.org/actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Install pnpm
+      - name: Setup pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@9 --activate
+
+      # Install Rust
+      - name: Setup Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.cargo/bin" >> "$GITHUB_ENV"
+          rustup default stable
+
+      # Install Linux dependencies required by Tauri
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libssl-dev \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libxdo-dev
+
+      # Install frontend dependencies
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Check TypeScript
+      - name: TypeScript check
+        run: pnpm exec tsc --noEmit
+
+      # Build frontend
+      - name: Build frontend
+        run: pnpm build
+
+      # Compile Rust code
+      - name: Check Rust
+        run: cargo check --manifest-path src-tauri/Cargo.toml
+
+      # Build the complete Tauri application
+      - name: Build Tauri application
+        run: pnpm exec tauri build

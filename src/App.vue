@@ -65,7 +65,7 @@
 			<h2>Upload Logs</h2>
 			<div class="log-container">
 				<div v-for="(log, idx) in logs" :key="idx" :class="['log-entry', log.level]">
-					<span class="log-time">{{ new Date(log.timestamp).toLocaleTimeString() }}</span>
+					<span class="log-time">{{ new Date(log.timestamp).toLocaleString() }}</span>
 					<span class="log-message">{{ log.message }}</span>
 				</div>
 			</div>

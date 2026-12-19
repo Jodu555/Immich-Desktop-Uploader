@@ -30,9 +30,11 @@ jobs:
       - name: Setup Rust
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
-          echo "$HOME/.cargo/bin" >> "$GITHUB_ENV"
+          source "$HOME/.cargo/env"
           rustup default stable
+          rustc --version
+          cargo --version
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
 
       # Install Linux dependencies required by Tauri
       - name: Install system dependencies

@@ -253,6 +253,14 @@ onMounted(async () => {
 		const { type, message } = event.payload;
 		addLog(message, type);
 	});
+
+	if (config.value.serverUrl.trim() != '' && config.value.apiKey.trim() != '') {
+		await testConnection();
+
+		if (connectionStatus.value === 'connected' && isSchedulerRunning.value === false) {
+			await startScheduler();
+		}
+	}
 });
 
 onUnmounted(() => {

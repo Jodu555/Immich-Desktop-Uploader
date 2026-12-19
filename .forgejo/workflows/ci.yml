@@ -72,3 +72,7 @@ jobs:
       # Build the complete Tauri application
       - name: Build Tauri application
         run: pnpm exec tauri build
+
+      - run: ls -la
+
+      - run: tree
